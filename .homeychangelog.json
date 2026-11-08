@@ -1,4 +1,8 @@
 {
+  "0.14.0": {
+    "en": "New:\n- a Flow card to arm an area while accepting existing bypassed zones; faults and active zones still prevent arming",
+    "nl": "Nieuw:\n- een Flow-kaart om een gebied in te schakelen met bestaande overbrugde zones; storingen en actieve zones blijven het inschakelen blokkeren"
+  },
   "0.13.0": {
     "en": "New:\n- Flow cards for the entry and exit delay, so a Flow can act while the panel is counting down\n- tags on a finished countdown: whether the area ended up armed, and whether the alarm was sounding\n- a condition to check whether an area is counting down\n- a condition to check whether an area has bypassed zones",
     "nl": "Nieuw:\n- Flow-kaarten voor de in- en uitlooptijd, zodat een Flow kan handelen terwijl het paneel aftelt\n- tags bij een afgelopen aftelling: was het gebied ingeschakeld, ging het alarm af\n- een voorwaarde om te controleren of een gebied aftelt\n- een voorwaarde om te controleren of een gebied overbrugde zones heeft"

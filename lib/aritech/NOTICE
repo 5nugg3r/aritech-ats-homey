@@ -58,6 +58,7 @@ version.
 | Destroy the socket after three consecutive keep-alive failures, so a dead session triggers a reconnect | `aritech-client.js` | [#1](https://github.com/sebakerckhof/aritech-js/pull/1) |
 | Redact key material and PINs in debug output (SHA-256 digest, length-only) | `aritech-client.js` | [#2](https://github.com/sebakerckhof/aritech-js/pull/2) |
 | Human-readable panel and socket error messages, and a clearer key-exchange timeout | `aritech-client.js` | not submitted |
+| Add bypass-only arming acceptance, check its confirmation response, and separate bypass confirmation from force-arm state | `aritech-client.js` | not submitted |
 
 ## Runtime dependencies
 

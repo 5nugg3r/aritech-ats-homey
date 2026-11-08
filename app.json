@@ -737,6 +737,59 @@
     ],
     "actions": [
       {
+        "id": "arm_with_bypasses",
+        "title": {
+          "en": "Arm with bypassed zones",
+          "nl": "Inschakelen met overbrugde zones"
+        },
+        "titleFormatted": {
+          "en": "Arm [[mode]] with bypassed zones",
+          "nl": "Inschakelen [[mode]] met overbrugde zones"
+        },
+        "hint": {
+          "en": "Accept existing bypasses. Faults and active, non-bypassed zones are not forced. Bypassed zones remain unprotected.",
+          "nl": "Accepteer bestaande overbruggingen. Storingen en actieve, niet-overbrugde zones worden niet geforceerd. Overbrugde zones blijven onbewaakt."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ats-area"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "nl": "Stand"
+            },
+            "values": [
+              {
+                "id": "full",
+                "label": {
+                  "en": "Full",
+                  "nl": "Volledig"
+                }
+              },
+              {
+                "id": "part1",
+                "label": {
+                  "en": "Part 1",
+                  "nl": "Deel 1"
+                }
+              },
+              {
+                "id": "part2",
+                "label": {
+                  "en": "Night (part 2)",
+                  "nl": "Nacht (deel 2)"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "arm_night",
         "title": {
           "en": "Arm night mode",

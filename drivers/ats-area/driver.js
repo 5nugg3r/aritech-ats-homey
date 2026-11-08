@@ -62,6 +62,8 @@ class AtsAreaDriver extends Homey.Driver {
       .registerRunListener(async (args) => args.device.armNight());
     this.homey.flow.getActionCard('force_arm')
       .registerRunListener(async (args) => args.device.forceArm(args.mode));
+    this.homey.flow.getActionCard('arm_with_bypasses')
+      .registerRunListener(async (args) => args.device.armWithBypasses(args.mode));
 
     // Actions: zone inhibit / uninhibit, with a zone autocomplete argument.
     for (const [cardId, method] of [['inhibit_zone', 'inhibitZone'], ['uninhibit_zone', 'uninhibitZone']]) {

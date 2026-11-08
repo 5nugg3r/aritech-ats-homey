@@ -446,6 +446,28 @@ class AtsAreaDevice extends Homey.Device {
     await this._conn.armArea(this._areaNumber, setType, true);
   }
 
+  async armWithBypasses(mode) {
+    if (!this._conn) throw new Error('Not connected to panel');
+    if (!['full', 'part1', 'part2'].includes(mode)) throw new Error('Unsupported arming mode');
+    this.log(`Area ${this._areaNumber}: arming ${mode} with bypass acceptance`);
+    try {
+      await this._conn.armArea(this._areaNumber, mode, false, {
+        acceptInhibited: true,
+        onProgress: ({ step, status }) => {
+          this.log(`Area ${this._areaNumber}: ${step}, status 0x${status.toString(16)}`);
+        },
+      });
+    } catch (err) {
+      this.log(`Area ${this._areaNumber}: bypass arming failed (${err.code || 'UNKNOWN'})`);
+      throw err;
+    }
+    this.log(`Area ${this._areaNumber}: arming procedure accepted; awaiting panel state`);
+    const value = mode === 'full' ? 'armed' : 'partially_armed';
+    this._awaitArmConfirmation(value);
+    this._syncFromCurrentState();
+    await this.setCapabilityValue('homealarm_state', value).catch(this.error);
+  }
+
   /** Inhibit (bypass) a zone ('inhibit_zone' action). @param {number} zoneNum */
   async inhibitZone(zoneNum) {
     if (!this._conn) throw new Error('Not connected to panel');
